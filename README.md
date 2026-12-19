@@ -158,3 +158,21 @@ Pada deployment frontend, set:
     VITE_API_URL=https://api.domain-kamu.com/api
 
 Nilai tersebut harus menunjuk ke backend ini. Tambahkan domain frontend yang sebenarnya ke CORS_ORIGIN backend. Kontrak endpoint diselaraskan dengan repository exgudang-frontend.
+
+
+## Status migrasi produksi
+
+**MIGRATED** — Backend production telah dipindahkan ke VPS KLONY.
+
+- Status backend: aktif di KLONY.
+- API production: https://apigudang.doodweb.tech
+- Health check: https://apigudang.doodweb.tech/health
+- Service: exgudang-backend.service
+- Runtime bind: 127.0.0.1:4000 melalui Nginx.
+- Source backend: /application/exgudang/backend
+- Database production: /application/exgudang/database/exgudang.sqlite
+- SSL Let's Encrypt berlaku sampai 19 Maret 2027; pembaruan otomatis dikonfigurasi.
+- Verifikasi migrasi: health HTTP 200, endpoint dashboard tanpa autentikasi HTTP 401, SQLite integrity check ok.
+- Data saat verifikasi: 1 admin, 2 auth sessions, 3 categories, 20 items, 343 stock movements.
+
+Wagram dipertahankan sementara sebagai rollback. Database production dan file .env tidak disimpan di repository. Migrasi backend selesai; verifikasi end-to-end frontend masih menjadi pemeriksaan terpisah.
